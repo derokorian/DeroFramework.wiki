@@ -8,29 +8,34 @@ Use TemplateEngine::LoadView(string view[, array vars]) to load a view file, and
 ## Syntax possibilities
 - {each|array>name}...{/each} array must be a key in the vars argument, and name can be referenced within the repeated section 
 ```
+#!html
 {each|styles>style}
   <link rel="stylesheet" type="text/css" href="{style}" />
 {/each}
 ```
 - {class::method(args)} Call a static method with specified args. As a hack, use static for the class name and the name of any global function for the method to call it. Note that string args are unquoted. 
 ```
+#!html
 {ResourceManager>AddStyle(site)}
 {static>date(Y)}
 {static>time()}
 ```
 - {keyword} replaced with a constant, or value passed in the vars array.
 ```
+#!html
 {PHP_INT_MAX}
 {DIRECTORY_SEPARATOR}
 ```
 - {tpl|name} call another template in place with the given name
 ```
+#!html
 {tpl|header}
   <p> some content </p>
 {tpl|footer}
 ```
 - {global array|key} access a value from a global, supports _SERVER, _POST, _GET
 ```
+#!html
 <input type="text"
        name="username"
        value="{_POST|username}" />

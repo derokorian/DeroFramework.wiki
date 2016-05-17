@@ -1,12 +1,10 @@
 # Creating Models #
 All models should inherit from the BaseModel.
 
-### Properties ###
-- $TABLE_NAME string - The name of the primary table for this model
-- $COLUMNS array - An array of column definitions for the primary table (see below)
-- $SUB_OBJECTS array - array of [table_name => column_definitions] for sub-objects
-
 ### Constants ###
+- TABLE_NAME string - The name of the primary table for this model
+- COLUMNS array - An array of column definitions for the primary table (see below)
+- SUB_OBJECTS array - array of [table_name => column_definitions] for sub-objects
 - CONCAT_SEPARATOR - used for exploding GROUP_CONCATs
 - UNIQUE_CONSTRAINT_VIOLATION - used to check for duplicate entry on insert/update
 - TABLE_CREATED - Message used when a table was created successfully
@@ -16,6 +14,7 @@ All models should inherit from the BaseModel.
 - VerifyModelDefinition() - Checks for the existence of the root table, and sub objects. Also, alters these tables if they are not defined properly
 - Insert(object obj[, string table]) - Inserts a root object, or given the name of a sub-object, inserts that instead
 - Update(object obj[, string table]) - Updates the root object, or given the name of a sub-object, updates that instead
+- Get([array opts, string table]) - Gets an object (root, or sub-object defined in table), it generates criteria from the opts array
 
 ### Internal Methods ###
 - GenerateInsert(ParameterCollection &params, array vals[, string table, array cols]) - Generates an insert statement, using the given values for the root table or the given table definition
@@ -42,6 +41,8 @@ A column is an array with a certain set of keys and values, keys should use the 
  > - **FOREIGN_COLUMN** - The name of the column the foreign key points to
 
 ```
+#!php
+<?php
         'username' => [
             COL_TYPE => COL_TYPE_STRING,
             KEY_TYPE => KEY_TYPE_UNIQUE,
@@ -60,6 +61,8 @@ A column is an array with a certain set of keys and values, keys should use the 
 
 ### Example Select Code ###
 ```
+#!php
+<?php
     /**
      * @param $strModule
      * @param $strPerm
@@ -95,6 +98,7 @@ A column is an array with a certain set of keys and values, keys should use the 
 ### Defining default data ###
 The VersionController supports loading data after all tables have been defined. Where data files are held is configuration in ('application', 'paths' ,'data_files') which should be an array of folder paths holding data files. So we define a file to add our path(s) in app/config/application.json
 ```
+#!json
 {
   "paths": {
     "data_files": ["app/model/data"]
@@ -110,6 +114,7 @@ The controller will then grep the defined folder(s) for any *.json files which h
 
 The example below will add a read_all permission for the user module in the permission table
 ```
+#!json
 [{
   "target": "permission",
   "timestamps": ["created"],

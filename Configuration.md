@@ -7,6 +7,7 @@
 ### Framework configuration ###
 The framework starts the session handler, and therefore needs session configuration, so we start with dero/config/security.json
 ```
+#!json
 {
   "sessions": {
     "name": "DFW_SESSION",
@@ -17,6 +18,7 @@ The framework starts the session handler, and therefore needs session configurat
 
 But we want our application to be BLOG_SESSION for the session name, so we have app/config/security.json
 ```
+#!json
 {
   "sessions": {
     "name": "BLOG_SESSION"
@@ -26,6 +28,7 @@ But we want our application to be BLOG_SESSION for the session name, so we have 
 
 And for this environment we want the lifetime to be much longer, so we have config/security.json
 ```
+#!json
 {
   "sessions": {
     "lifetime": 123604800
@@ -36,6 +39,7 @@ And for this environment we want the lifetime to be much longer, so we have conf
 ### Application configuration ###
 Since only our app needs flickr settings, so we have app/config/flickr.json
 ```
+#!json
 {
   "api_key": null,
   "secret": null,
@@ -48,6 +52,7 @@ Since only our app needs flickr settings, so we have app/config/flickr.json
 
 But we need to set the api_key and secret, since we don't want it in the repo, we'll treat it as if its environmentally specific, and create config/flickr.json
 ```
+#!json
 {
   "api_key": "some string with the actual key",
   "secret": "another string, with the secret this time"
@@ -57,6 +62,8 @@ But we need to set the api_key and secret, since we don't want it in the repo, w
 ### Accessing values ###
 Accessing values is as simple as calling Dero\Core\Config::GetValue() with the correct arguments.
 ```
+#!php
+<?php
 // Accessing session name
 $sName = Config::GetValue(
     'security', // The first argument is the name of the config file
